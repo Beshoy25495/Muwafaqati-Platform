@@ -1,0 +1,3 @@
+com\masaratx\multitenant\TenantAspect.class
+com\masaratx\multitenant\TenantRequired.class
+com\masaratx\multitenant\TenantContext.class

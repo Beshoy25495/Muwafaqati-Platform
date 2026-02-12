@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="masaratx-central-config" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="masaratx-central-config" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.masaratx.config.MasaratxCentralConfigApplication" />
+    <option name="ALTERNATIVE_JRE_PATH" />
+    <option name="SHORTEN_COMMAND_LINE" value="NONE" />
+    <option name="ENABLE_DEBUG_IN_MULTIPROCESS_MODE" value="true" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
+

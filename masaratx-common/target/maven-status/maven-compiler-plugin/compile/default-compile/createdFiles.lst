@@ -1,0 +1,9 @@
+com\masaratx\common\exception\ErrorResponse$ErrorResponseBuilder.class
+com\masaratx\common\dto\BaseResponse$BaseResponseBuilder.class
+com\masaratx\common\exception\GlobalExceptionHandler.class
+com\masaratx\common\dto\BaseResponse.class
+com\masaratx\common\exception\ErrorResponse.class
+com\masaratx\common\exception\BusinessException.class
+com\masaratx\common\i18n\I18nConfig.class
+com\masaratx\common\i18n\MessageSourceService.class
+com\masaratx\common\config\RedisConfig.class

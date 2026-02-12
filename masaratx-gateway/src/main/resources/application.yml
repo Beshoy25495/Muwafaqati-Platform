@@ -1,0 +1,88 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: masaratx-gateway
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      routes:
+        - id: masaratx-auth
+          uri: ${AUTH_SERVICE_URI:http://localhost:8081}
+          predicates:
+            - Path=/api/auth/**
+        - id: masaratx-user-management
+          uri: ${USER_MANAGEMENT_SERVICE_URI:http://localhost:8082}
+          predicates:
+            - Path=/api/users/**, /api/companies/**
+        - id: masaratx-workflow
+          uri: ${WORKFLOW_SERVICE_URI:http://localhost:8083}
+          predicates:
+            - Path=/api/workflows/**, /api/requests/**
+        - id: masaratx-audit
+          uri: ${AUDIT_SERVICE_URI:http://localhost:8084}
+          predicates:
+            - Path=/api/audit-logs/**
+        - id: masaratx-report
+          uri: ${REPORT_SERVICE_URI:http://localhost:8085}
+          predicates:
+            - Path=/api/reports/**
+      globalcors:
+        corsConfigurations:
+          "[/**]":
+            # Allow any origin using wildcard pattern
+            allowedOriginPatterns:
+              - "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders:
+              - "Authorization"
+              - "Content-Type"
+              - "X-Requested-With"
+              - "X-Portal-Id"
+              - "X-Organization-Id"
+              - "X-User-Id"
+              - "Accept"
+              - "Origin"
+              - "Access-Control-Request-Method"
+              - "Access-Control-Request-Headers"
+            exposedHeaders:
+              - "Authorization"
+              - "X-Portal-Id"
+              - "X-Organization-Id"
+              - "X-User-Id"
+              - "Content-Type"
+            allowCredentials: true
+            maxAge: 3600
+    config:
+      enabled: true
+      uri: http://localhost:8888
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:false}
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: ${EUREKA_ENABLED:false}
+    register-with-eureka: ${EUREKA_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.boot: DEBUG
+    com.masaratx: DEBUG
+    org.springframework.cloud: DEBUG
+    org.springframework.security: DEBUG

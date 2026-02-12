@@ -1,0 +1,58 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: masaratx-auth
+  config:
+    import: optional:configserver:http://localhost:8888
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+  cloud:
+    config:
+      enabled: true
+      uri: http://localhost:8888
+    loadbalancer:
+      ribbon:
+        enabled: false
+
+# Service URLs for Feign clients
+# When Eureka is disabled: use this direct URL
+# When Eureka is enabled: set this to empty string to use service discovery
+user-management-service-url: ${USER_MANAGEMENT_SERVICE_URL:http://localhost:8082}
+
+# Feign client URLs - conditionally used based on Eureka status
+# If Eureka is disabled, this URL will be used
+# If Eureka is enabled, leave this empty or unset to use service discovery
+feign:
+  user-management:
+    # When Eureka disabled: use direct URL, when enabled: leave empty for service discovery
+    url: ${FEIGN_USER_MANAGEMENT_URL:${user-management-service-url:http://localhost:8082}}
+
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-change-this-in-production-environment-minimum-32-characters}
+  access-token-expiration: 900000  # 15 minutes
+  refresh-token-expiration: 604800000  # 7 days
+  issuer: masaratx-platform
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:false}
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: ${EUREKA_ENABLED:false}
+    register-with-eureka: ${EUREKA_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    com.masaratx: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.boot: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+

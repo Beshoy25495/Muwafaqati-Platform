@@ -1,0 +1,67 @@
+<div class="admin-dashboard-container" @fadeIn>
+  <div class="admin-header">
+    <h1>{{ 'ADMIN.PANEL' | translate }}</h1>
+    <p>{{ 'ADMIN.SYSTEM_STATISTICS' | translate }}</p>
+  </div>
+
+  <div class="stats-grid" @staggerList>
+    <div class="stat-card" @bounceIn>
+      <div class="stat-icon">👥</div>
+      <div class="stat-content">
+        <h3>{{ stats.totalUsers }}</h3>
+        <p>{{ 'ADMIN.TOTAL_USERS' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card" @bounceIn>
+      <div class="stat-icon">✅</div>
+      <div class="stat-content">
+        <h3>{{ stats.activeUsers }}</h3>
+        <p>{{ 'ADMIN.ACTIVE_USERS' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card" @bounceIn>
+      <div class="stat-icon">📊</div>
+      <div class="stat-content">
+        <h3>{{ stats.totalWorkflows }}</h3>
+        <p>{{ 'ADMIN.TOTAL_WORKFLOWS' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card" @bounceIn>
+      <div class="stat-icon">⏳</div>
+      <div class="stat-content">
+        <h3>{{ stats.pendingApprovals }}</h3>
+        <p>{{ 'ADMIN.PENDING_APPROVALS' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-actions">
+    <a routerLink="/admin/users" class="action-card" @slideUp>
+      <div class="action-icon">👥</div>
+      <h3>{{ 'ADMIN.USER_MANAGEMENT' | translate }}</h3>
+      <p>Manage users and permissions</p>
+    </a>
+
+    <a routerLink="/admin/workflows" class="action-card" @slideUp>
+      <div class="action-icon">⚙️</div>
+      <h3>{{ 'ADMIN.WORKFLOW_MANAGEMENT' | translate }}</h3>
+      <p>Configure workflows and approvals</p>
+    </a>
+
+    <a routerLink="/admin/settings" class="action-card" @slideUp>
+      <div class="action-icon">⚙️</div>
+      <h3>{{ 'ADMIN.SETTINGS' | translate }}</h3>
+      <p>System settings and configuration</p>
+    </a>
+
+    <a routerLink="/admin/audit" class="action-card" @slideUp>
+      <div class="action-icon">📋</div>
+      <h3>{{ 'ADMIN.AUDIT_LOGS' | translate }}</h3>
+      <p>View system audit logs</p>
+    </a>
+  </div>
+</div>
+

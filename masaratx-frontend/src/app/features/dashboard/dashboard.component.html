@@ -1,0 +1,81 @@
+<div class="dashboard-container" @fadeIn>
+  <div class="dashboard-header">
+    <h1>{{ 'DASHBOARD.TITLE' | translate }}</h1>
+    <p>{{ 'DASHBOARD.WELCOME' | translate }}</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="!isLoading" @staggerList>
+    <div class="stat-card" @bounceIn>
+      <div class="stat-icon">📊</div>
+      <div class="stat-content">
+        <h3>{{ stats.totalWorkflows }}</h3>
+        <p>{{ 'DASHBOARD.TOTAL_WORKFLOWS' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card" @bounceIn>
+      <div class="stat-icon">✅</div>
+      <div class="stat-content">
+        <h3>{{ stats.activeWorkflows }}</h3>
+        <p>{{ 'DASHBOARD.ACTIVE_WORKFLOWS' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card" @bounceIn>
+      <div class="stat-icon">⏳</div>
+      <div class="stat-content">
+        <h3>{{ stats.pendingRequests }}</h3>
+        <p>{{ 'DASHBOARD.PENDING_REQUESTS' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card" @bounceIn>
+      <div class="stat-icon">✓</div>
+      <div class="stat-content">
+        <h3>{{ stats.approvedRequests }}</h3>
+        <p>{{ 'DASHBOARD.APPROVED_REQUESTS' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-content" *ngIf="!isLoading" @fadeIn>
+    <div class="content-section" @slideUp>
+      <h2>{{ 'DASHBOARD.RECENT_WORKFLOWS' | translate }}</h2>
+      <div class="workflow-list" *ngIf="workflows.length > 0; else noWorkflows">
+        <div class="workflow-item" *ngFor="let workflow of workflows.slice(0, 5)">
+          <div class="workflow-info">
+            <h4>{{ workflow.name }}</h4>
+            <p>{{ workflow.description || 'No description' }}</p>
+          </div>
+          <span class="workflow-status" [class.active]="workflow.status === 'ACTIVE'">
+            {{ workflow.status }}
+          </span>
+        </div>
+      </div>
+      <ng-template #noWorkflows>
+        <p class="empty-state">{{ 'DASHBOARD.NO_WORKFLOWS' | translate }}</p>
+      </ng-template>
+    </div>
+
+    <div class="content-section" @slideUp>
+      <h2>{{ 'DASHBOARD.RECENT_REQUESTS' | translate }}</h2>
+      <div class="request-list" *ngIf="requests.length > 0; else noRequests">
+        <div class="request-item" *ngFor="let request of requests.slice(0, 5)">
+          <div class="request-info">
+            <h4>Request #{{ request.id.substring(0, 8) }}</h4>
+            <p>Status: {{ request.status }}</p>
+          </div>
+          <span class="request-status" [class.pending]="request.status === 'PENDING'">
+            {{ request.status }}
+          </span>
+        </div>
+      </div>
+      <ng-template #noRequests>
+        <p class="empty-state">{{ 'DASHBOARD.NO_REQUESTS' | translate }}</p>
+      </ng-template>
+    </div>
+  </div>
+
+  <app-loading *ngIf="isLoading"></app-loading>
+</div>
+

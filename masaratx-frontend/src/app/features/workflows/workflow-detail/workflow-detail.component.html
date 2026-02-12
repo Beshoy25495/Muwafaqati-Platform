@@ -1,0 +1,33 @@
+<div class="workflow-detail-container">
+  <button class="btn btn-outline mb-4" (click)="goBack()">← Back to Workflows</button>
+
+  <app-loading *ngIf="isLoading"></app-loading>
+
+  <div class="workflow-detail-card" *ngIf="!isLoading && workflow">
+    <div class="workflow-header">
+      <div>
+        <h1>{{ workflow.name }}</h1>
+        <p class="workflow-description">{{ workflow.description || 'No description' }}</p>
+      </div>
+      <span class="workflow-status" [class.active]="workflow.status === 'ACTIVE'">
+        {{ workflow.status }}
+      </span>
+    </div>
+
+    <div class="workflow-steps-section">
+      <h2>Workflow Steps</h2>
+      <div class="steps-list">
+        <div class="step-item" *ngFor="let step of workflow.steps; let i = index">
+          <div class="step-number">{{ i + 1 }}</div>
+          <div class="step-content">
+            <h4>{{ step.name }}</h4>
+            <p *ngIf="step.approverRole">Approver Role: {{ step.approverRole }}</p>
+            <p *ngIf="step.approverUserId">Approver User ID: {{ step.approverUserId }}</p>
+            <span class="step-required" *ngIf="step.isRequired">Required</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

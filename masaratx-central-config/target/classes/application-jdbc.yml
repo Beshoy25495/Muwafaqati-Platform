@@ -1,0 +1,8 @@
+# JDBC Profile Configuration for Spring Cloud Config Server
+spring:
+  cloud:
+    config:
+      server:
+        jdbc:
+          sql: SELECT "key", value FROM config_properties WHERE application = ? AND profile = ? AND label = ?
+

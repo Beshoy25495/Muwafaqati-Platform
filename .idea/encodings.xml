@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/masaratx-audit/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-audit/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-auth/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-auth/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-central-config/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-central-config/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-common/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-eureka-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-eureka-server/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-file-management/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-file-management/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-infrastructure/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-infrastructure/src/main/java/com/masaratx/infrastructure/idempotency/repository/IdempotencyKeyRepository.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-infrastructure/src/main/java/com/masaratx/infrastructure/tenant/entity/Portal.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-infrastructure/src/main/java/com/masaratx/infrastructure/tenant/repository/OrganizationRepository.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-infrastructure/src/main/java/com/masaratx/infrastructure/tenant/repository/PortalRepository.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-infrastructure/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-multi-tenant/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-multi-tenant/src/main/java/com/masaratx/multitenant/TenantAspect.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-multi-tenant/src/main/java/com/masaratx/multitenant/TenantRequired.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-multi-tenant/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/config/ReportConfig.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/controller/ReportController.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/controller/ReportDefinitionController.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/dto/ReportDataResponse.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/dto/ReportDefinitionRequest.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/dto/ReportDefinitionResponse.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/dto/ReportExecutionRequest.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/dto/ReportExecutionResponse.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/entity/ReportDefinition.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/entity/ReportExecution.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/mapper/ReportMapper.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/repository/ReportDefinitionRepository.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/repository/ReportExecutionRepository.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/service/ReportDataService.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/service/ReportDefinitionService.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/service/ReportService.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/service/export/CsvExportService.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/service/export/ExcelExportService.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/service/export/JsonExportService.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/service/export/PdfExportService.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/java/com/masaratx/report/service/export/ReportExportService.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-report/src/main/resources/application.yml" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-user-management/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-user-management/src/main/java/com/masaratx/usermanagement/config/CorsConfig.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-user-management/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-user-management/src/main/resources/application.yml" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-workflow/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/masaratx-workflow/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

@@ -1,0 +1,128 @@
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+
+  .masaratx-logo {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  &.logo-small {
+    .masaratx-logo {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-text {
+      font-size: 1rem;
+    }
+  }
+
+  &.logo-medium {
+    .masaratx-logo {
+      width: 48px;
+      height: 48px;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+    }
+  }
+
+  &.logo-large {
+    .masaratx-logo {
+      width: 80px;
+      height: 80px;
+    }
+
+    .logo-text {
+      font-size: 2.5rem;
+    }
+  }
+
+  .masaratx-logo.animated {
+    .workflow-path {
+      animation: drawPath 2s ease-in-out forwards;
+    }
+
+    .checkmark-1 {
+      animation: drawCheckmark 0.8s ease-in-out 1.5s forwards;
+    }
+
+    .checkmark-2 {
+      animation: drawCheckmark 0.8s ease-in-out 2s forwards;
+    }
+
+    .checkmark-3 {
+      animation: drawCheckmark 0.8s ease-in-out 2.5s forwards;
+    }
+
+    .center-circle {
+      animation: pulse 2s ease-in-out infinite 3s;
+    }
+
+    .inner-circle {
+      animation: scaleIn 0.5s ease-out 1s forwards;
+      transform: scale(0);
+    }
+
+    .growth-arrow {
+      animation: bounceArrow 1.5s ease-in-out infinite 3.5s;
+    }
+  }
+}
+
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawCheckmark {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceArrow {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 0.8;
+  }
+}

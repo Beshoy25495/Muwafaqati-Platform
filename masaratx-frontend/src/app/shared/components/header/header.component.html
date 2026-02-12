@@ -1,0 +1,48 @@
+<header class="header" @fadeIn>
+  <div class="header-container">
+    <div class="header-left">
+      <a routerLink="/dashboard" class="logo">
+        <app-logo size="small" [showText]="true"></app-logo>
+        <span class="platform-text">Platform</span>
+      </a>
+    </div>
+
+    <nav class="header-nav" [class.menu-open]="isMenuOpen" @slideIn>
+      <a
+        *ngFor="let route of availableRoutes"
+        [routerLink]="route.path"
+        routerLinkActive="active"
+        (click)="isMenuOpen = false"
+      >
+        {{ route.label | translate }}
+      </a>
+    </nav>
+
+    <div class="header-right">
+      <div class="user-menu" *ngIf="currentUser" @fadeIn>
+        <button
+          class="lang-toggle"
+          (click)="toggleLanguage()"
+          [attr.aria-label]="'Toggle language'"
+        >
+          {{ currentLang === "en" ? "عربي" : "English" }}
+        </button>
+        <span class="user-name">{{ getUserDisplayName() }}</span>
+        <button class="btn btn-outline" (click)="logout()">
+          {{ "COMMON.LOGOUT" | translate }}
+        </button>
+      </div>
+
+      <button
+        class="menu-toggle"
+        (click)="toggleMenu()"
+        aria-label="Toggle menu"
+        [@rotateIn]
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>

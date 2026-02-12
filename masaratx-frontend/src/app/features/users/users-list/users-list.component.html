@@ -1,0 +1,30 @@
+<div class="users-container">
+  <div class="users-header">
+    <h1>Users</h1>
+  </div>
+
+  <app-loading *ngIf="isLoading"></app-loading>
+
+  <div class="users-list" *ngIf="!isLoading">
+    <div class="user-card" *ngFor="let user of users">
+      <div class="user-avatar">
+        {{ (user.firstName || user.username).charAt(0) | uppercase }}
+      </div>
+      <div class="user-info">
+        <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+        <p class="user-username">{{ "@" + user.username }}</p>
+        <p class="user-email">{{ user.email }}</p>
+        <div class="user-meta">
+          <span class="user-role">{{ user.role }}</span>
+          <span class="user-status" [class.enabled]="user.enabled">
+            {{ user.enabled ? "Active" : "Inactive" }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && users.length === 0">
+    <p>No users found.</p>
+  </div>
+</div>

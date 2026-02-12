@@ -1,0 +1,40 @@
+<div class="workflows-container">
+  <div class="workflows-header">
+    <h1>Workflows</h1>
+    <button class="btn btn-primary" routerLink="/workflows/new">
+      Create Workflow
+    </button>
+  </div>
+
+  <app-loading *ngIf="isLoading"></app-loading>
+
+  <div class="workflows-grid" *ngIf="!isLoading">
+    <div
+      class="workflow-card"
+      *ngFor="let workflow of workflows"
+      (click)="viewWorkflow(workflow.id)"
+    >
+      <div class="workflow-header">
+        <h3>{{ workflow.name }}</h3>
+        <span
+          class="workflow-status"
+          [class.active]="workflow.status === 'ACTIVE'"
+        >
+          {{ workflow.status }}
+        </span>
+      </div>
+      <p class="workflow-description">
+        {{ workflow.description || "No description" }}
+      </p>
+      <div class="workflow-footer">
+        <span class="workflow-steps"
+          >{{ (workflow.steps || []).length }} steps</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && workflows.length === 0">
+    <p>No workflows found. Create your first workflow to get started.</p>
+  </div>
+</div>

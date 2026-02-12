@@ -1,0 +1,51 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: masaratx-central-config
+  profiles:
+    active: jdbc
+  datasource:
+    url: jdbc:postgresql://localhost:5433/masaratx_config_db
+    username: ${DB_USERNAME:masaratx_user}
+    password: ${DB_PASSWORD:masaratx_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  cloud:
+    config:
+      server:
+        default-label: master
+        default-profile: default
+        jdbc:
+          sql: SELECT "key", value FROM config_properties WHERE application = ? AND profile = ? AND label = ?
+        git:
+          enabled: false
+        native:
+          enabled: false
+
+eureka:
+  client:
+    enabled: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: false
+    register-with-eureka: false
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.config: DEBUG
+    org.springframework.boot: DEBUG
+    org.springframework.web: DEBUG
+    com.masaratx: DEBUG
+    org.hibernate: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+

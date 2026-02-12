@@ -1,0 +1,163 @@
+<div class="subscription-container" @fadeIn>
+  <div class="subscription-header" @slideUp>
+    <app-logo size="large" [showText]="true" class="subscription-logo"></app-logo>
+    <h1>{{ 'SUBSCRIPTION.TITLE' | translate }}</h1>
+    <p>{{ 'SUBSCRIPTION.SUBTITLE' | translate }}</p>
+  </div>
+
+  <div class="subscription-content" *ngIf="!isSubmitted" @scaleIn>
+    <div class="plans-section">
+      <h2>{{ 'SUBSCRIPTION.CHOOSE_PLAN' | translate }}</h2>
+      <div class="plans-grid">
+        <div
+          class="plan-card"
+          *ngFor="let plan of plans"
+          [class.selected]="planType?.value === plan.value"
+          (click)="planType?.setValue(plan.value)"
+          @bounceIn
+        >
+          <div class="plan-header">
+            <h3>{{ plan.name | translate }}</h3>
+            <div class="plan-price">{{ plan.price }}</div>
+          </div>
+          <ul class="plan-features">
+            <li *ngFor="let feature of plan.features">{{ feature | translate }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="subscriptionForm" (ngSubmit)="onSubmit()" class="subscription-form" @slideUp>
+      <h2>{{ 'SUBSCRIPTION.COMPANY_INFO' | translate }}</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="companyName">{{ 'SUBSCRIPTION.COMPANY_NAME' | translate }} *</label>
+          <input
+            type="text"
+            id="companyName"
+            class="form-control"
+            formControlName="companyName"
+            [class.error]="companyName?.invalid && companyName?.touched"
+            placeholder="{{ 'SUBSCRIPTION.COMPANY_NAME_PLACEHOLDER' | translate }}"
+          />
+          <div class="error-message" *ngIf="companyName?.invalid && companyName?.touched">
+            <span *ngIf="companyName?.errors?.['required']">{{ 'SUBSCRIPTION.ERRORS.REQUIRED' | translate }}</span>
+            <span *ngIf="companyName?.errors?.['minlength']">{{ 'SUBSCRIPTION.ERRORS.MIN_LENGTH' | translate }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="companyEmail">{{ 'SUBSCRIPTION.COMPANY_EMAIL' | translate }} *</label>
+          <input
+            type="email"
+            id="companyEmail"
+            class="form-control"
+            formControlName="companyEmail"
+            [class.error]="companyEmail?.invalid && companyEmail?.touched"
+            placeholder="{{ 'SUBSCRIPTION.COMPANY_EMAIL_PLACEHOLDER' | translate }}"
+          />
+          <div class="error-message" *ngIf="companyEmail?.invalid && companyEmail?.touched">
+            <span *ngIf="companyEmail?.errors?.['required']">{{ 'SUBSCRIPTION.ERRORS.REQUIRED' | translate }}</span>
+            <span *ngIf="companyEmail?.errors?.['email']">{{ 'SUBSCRIPTION.ERRORS.INVALID_EMAIL' | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="contactPerson">{{ 'SUBSCRIPTION.CONTACT_PERSON' | translate }} *</label>
+          <input
+            type="text"
+            id="contactPerson"
+            class="form-control"
+            formControlName="contactPerson"
+            [class.error]="contactPerson?.invalid && contactPerson?.touched"
+            placeholder="{{ 'SUBSCRIPTION.CONTACT_PERSON_PLACEHOLDER' | translate }}"
+          />
+          <div class="error-message" *ngIf="contactPerson?.invalid && contactPerson?.touched">
+            <span *ngIf="contactPerson?.errors?.['required']">{{ 'SUBSCRIPTION.ERRORS.REQUIRED' | translate }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phoneNumber">{{ 'SUBSCRIPTION.PHONE_NUMBER' | translate }} *</label>
+          <input
+            type="tel"
+            id="phoneNumber"
+            class="form-control"
+            formControlName="phoneNumber"
+            [class.error]="phoneNumber?.invalid && phoneNumber?.touched"
+            placeholder="{{ 'SUBSCRIPTION.PHONE_NUMBER_PLACEHOLDER' | translate }}"
+          />
+          <div class="error-message" *ngIf="phoneNumber?.invalid && phoneNumber?.touched">
+            <span *ngIf="phoneNumber?.errors?.['required']">{{ 'SUBSCRIPTION.ERRORS.REQUIRED' | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="address">{{ 'SUBSCRIPTION.ADDRESS' | translate }}</label>
+        <textarea
+          id="address"
+          class="form-control"
+          formControlName="address"
+          rows="3"
+          placeholder="{{ 'SUBSCRIPTION.ADDRESS_PLACEHOLDER' | translate }}"
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="numberOfUsers">{{ 'SUBSCRIPTION.NUMBER_OF_USERS' | translate }} *</label>
+          <input
+            type="number"
+            id="numberOfUsers"
+            class="form-control"
+            formControlName="numberOfUsers"
+            [class.error]="numberOfUsers?.invalid && numberOfUsers?.touched"
+            min="1"
+          />
+          <div class="error-message" *ngIf="numberOfUsers?.invalid && numberOfUsers?.touched">
+            <span *ngIf="numberOfUsers?.errors?.['required']">{{ 'SUBSCRIPTION.ERRORS.REQUIRED' | translate }}</span>
+            <span *ngIf="numberOfUsers?.errors?.['min']">{{ 'SUBSCRIPTION.ERRORS.MIN_USERS' | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="message">{{ 'SUBSCRIPTION.MESSAGE' | translate }}</label>
+        <textarea
+          id="message"
+          class="form-control"
+          formControlName="message"
+          rows="4"
+          placeholder="{{ 'SUBSCRIPTION.MESSAGE_PLACEHOLDER' | translate }}"
+        ></textarea>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage | translate }}
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-block"
+        [disabled]="subscriptionForm.invalid || isLoading"
+      >
+        <span *ngIf="!isLoading">{{ 'SUBSCRIPTION.SUBMIT' | translate }}</span>
+        <span *ngIf="isLoading">{{ 'SUBSCRIPTION.SUBMITTING' | translate }}</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="success-message" *ngIf="isSubmitted" @scaleIn>
+    <div class="success-icon">✓</div>
+    <h2>{{ 'SUBSCRIPTION.SUCCESS_TITLE' | translate }}</h2>
+    <p>{{ 'SUBSCRIPTION.SUCCESS_MESSAGE' | translate }}</p>
+    <button class="btn btn-primary" (click)="router.navigate(['/auth/login'])">
+      {{ 'SUBSCRIPTION.GO_TO_LOGIN' | translate }}
+    </button>
+  </div>
+</div>
+

@@ -1,0 +1,40 @@
+<div class="requests-container">
+  <div class="requests-header">
+    <h1>Requests</h1>
+  </div>
+
+  <app-loading *ngIf="isLoading"></app-loading>
+
+  <div class="requests-list" *ngIf="!isLoading">
+    <div class="request-card" *ngFor="let request of requests">
+      <div class="request-header">
+        <div>
+          <h3>Request #{{ request.id.substring(0, 8) }}</h3>
+          <p>Workflow ID: {{ request.workflowId }}</p>
+        </div>
+        <span class="request-status" 
+              [class.pending]="request.status === 'PENDING'"
+              [class.approved]="request.status === 'APPROVED'"
+              [class.rejected]="request.status === 'REJECTED'">
+          {{ request.status }}
+        </span>
+      </div>
+      
+      <div class="request-info">
+        <p><strong>Requester:</strong> {{ request.requesterId }}</p>
+        <p *ngIf="request.currentStep"><strong>Current Step:</strong> {{ request.currentStep }}</p>
+        <p *ngIf="request.createdAt"><strong>Created:</strong> {{ request.createdAt | date:'short' }}</p>
+      </div>
+
+      <div class="request-actions" *ngIf="request.status === 'PENDING'">
+        <button class="btn btn-primary" (click)="approveRequest(request.id)">Approve</button>
+        <button class="btn btn-outline" (click)="rejectRequest(request.id)">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && requests.length === 0">
+    <p>No requests found.</p>
+  </div>
+</div>
+

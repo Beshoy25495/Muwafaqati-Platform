@@ -1,0 +1,33 @@
+{
+  "name": "masaratx-postgres-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "masaratx_user",
+    "database.password": "masaratx_pass",
+    "database.dbname": "masaratx_db",
+    "database.server.name": "masaratx-db-server",
+    "table.include.list": "public.companies,public.users,public.workflows,public.requests,public.approvals,public.audit_logs",
+    "plugin.name": "pgoutput",
+    "slot.name": "masaratx_slot",
+    "publication.name": "masaratx_publication",
+    "publication.autocreate.mode": "filtered",
+    "topic.prefix": "masaratx",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:29092",
+    "schema.history.internal.kafka.topic": "schema-changes.masaratx",
+    "transforms": "unwrap,route",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "masaratx.masaratx_db.public.(.*)",
+    "transforms.route.replacement": "masaratx.cdc.$1",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false"
+  }
+}
+

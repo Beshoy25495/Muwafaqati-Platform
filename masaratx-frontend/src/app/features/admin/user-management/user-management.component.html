@@ -1,0 +1,155 @@
+<div class="user-management-container" @fadeIn>
+  <div class="page-header">
+    <h1>{{ "ADMIN.USER_MANAGEMENT" | translate }}</h1>
+    <button class="btn btn-primary" (click)="toggleRegistrationForm()">
+      {{ "ADMIN.ADD_NEW_USER" | translate }}
+    </button>
+  </div>
+
+  <div class="registration-form-container" *ngIf="showRegistrationForm" @slideUp>
+    <div class="form-header">
+      <h2>{{ "ADMIN.REGISTER_NEW_USER" | translate }}</h2>
+      <button class="btn-close" (click)="toggleRegistrationForm()">×</button>
+    </div>
+
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmitRegistration()" class="registration-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="firstName">{{ "ADMIN.FIRST_NAME" | translate }} *</label>
+          <input
+            type="text"
+            id="firstName"
+            class="form-control"
+            formControlName="firstName"
+            [class.error]="firstName?.invalid && firstName?.touched"
+          />
+          <div class="error-message" *ngIf="firstName?.invalid && firstName?.touched">
+            <span *ngIf="firstName?.errors?.['required']">{{ "COMMON.REQUIRED" | translate }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lastName">{{ "ADMIN.LAST_NAME" | translate }} *</label>
+          <input
+            type="text"
+            id="lastName"
+            class="form-control"
+            formControlName="lastName"
+            [class.error]="lastName?.invalid && lastName?.touched"
+          />
+          <div class="error-message" *ngIf="lastName?.invalid && lastName?.touched">
+            <span *ngIf="lastName?.errors?.['required']">{{ "COMMON.REQUIRED" | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="username">{{ "ADMIN.USERNAME" | translate }} *</label>
+          <input
+            type="text"
+            id="username"
+            class="form-control"
+            formControlName="username"
+            [class.error]="username?.invalid && username?.touched"
+          />
+          <div class="error-message" *ngIf="username?.invalid && username?.touched">
+            <span *ngIf="username?.errors?.['required']">{{ "COMMON.REQUIRED" | translate }}</span>
+            <span *ngIf="username?.errors?.['minlength']">{{ "ADMIN.MIN_LENGTH_3" | translate }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">{{ "ADMIN.EMAIL" | translate }} *</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            formControlName="email"
+            [class.error]="email?.invalid && email?.touched"
+          />
+          <div class="error-message" *ngIf="email?.invalid && email?.touched">
+            <span *ngIf="email?.errors?.['required']">{{ "COMMON.REQUIRED" | translate }}</span>
+            <span *ngIf="email?.errors?.['email']">{{ "ADMIN.INVALID_EMAIL" | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="password">{{ "ADMIN.PASSWORD" | translate }} *</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            formControlName="password"
+            [class.error]="password?.invalid && password?.touched"
+          />
+          <div class="error-message" *ngIf="password?.invalid && password?.touched">
+            <span *ngIf="password?.errors?.['required']">{{ "COMMON.REQUIRED" | translate }}</span>
+            <span *ngIf="password?.errors?.['minlength']">{{ "ADMIN.MIN_PASSWORD_6" | translate }}</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="role">{{ "ADMIN.ROLE" | translate }} *</label>
+          <select id="role" class="form-control" formControlName="role">
+            <option value="USER">{{ "ADMIN.ROLE_USER" | translate }}</option>
+            <option value="MANAGER">{{ "ADMIN.ROLE_MANAGER" | translate }}</option>
+            <option value="ADMIN">{{ "ADMIN.ROLE_ADMIN" | translate }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="companyName">{{ "ADMIN.COMPANY_NAME" | translate }}</label>
+        <input
+          type="text"
+          id="companyName"
+          class="form-control"
+          formControlName="companyName"
+        />
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage | translate }}
+      </div>
+
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage | translate }}
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" (click)="toggleRegistrationForm()">
+          {{ "COMMON.CANCEL" | translate }}
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="registrationForm.invalid || isSubmitting">
+          <span *ngIf="!isSubmitting">{{ "ADMIN.REGISTER_USER" | translate }}</span>
+          <span *ngIf="isSubmitting">{{ "ADMIN.REGISTERING" | translate }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <app-loading *ngIf="isLoading"></app-loading>
+
+  <div class="users-table" *ngIf="!isLoading" @staggerList>
+    <div class="user-row" *ngFor="let user of users" @slideUp>
+      <div class="user-info">
+        <div class="user-avatar">
+          {{ (user.firstName || user.username).charAt(0) | uppercase }}
+        </div>
+        <div>
+          <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+          <p>{{ user.email }}</p>
+        </div>
+      </div>
+      <div class="user-details">
+        <span class="badge">{{ user.role }}</span>
+        <span class="status" [class.active]="user.enabled">{{
+          user.enabled ? "Active" : "Inactive"
+        }}</span>
+      </div>
+    </div>
+  </div>
+</div>
